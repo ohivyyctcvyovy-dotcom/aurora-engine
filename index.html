@@ -1,18 +1,109 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1020"><title>MangáBox — Biblioteca de Mangás</title><style>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>MangáBox — Biblioteca de Mangás</title>
+<style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap');
-:root{--bg:#0b1020;--panel:#151e31;--muted:#9aa6bd;--fg:#f4f6fb;--lime:#b8f36b;--line:#263149}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:'DM Sans',sans-serif}.top{height:70px;display:flex;align-items:center;gap:18px;padding:0 5%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b1020ed;z-index:3}.brand{font:700 22px 'Space Grotesk';white-space:nowrap}.brand b{color:var(--lime)}.search{margin-left:auto;width:min(350px,45vw);background:var(--panel);border:1px solid var(--line);border-radius:30px;padding:11px 16px;color:white}.search input{background:none;border:0;outline:0;color:white;width:90%;font:inherit}.add,.submit{border:0;border-radius:30px;background:var(--lime);padding:12px 18px;font-weight:700;cursor:pointer}.hero{margin:30px 5% 65px;padding:55px 7%;border-radius:24px;background:linear-gradient(110deg,#1b2940,#18243a 60%,#344b43);position:relative;overflow:hidden}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--lime);font-weight:bold}.hero h1{font:700 clamp(36px,6vw,60px)/1.05 'Space Grotesk';max-width:600px;margin:14px 0}.hero h1 em{color:var(--lime);font-style:normal}.hero p{color:#c2ccda;max-width:430px;line-height:1.7}.hero a{color:var(--lime);font-weight:bold;text-decoration:none}.section{padding:0 5% 70px}.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.head h2{font:700 30px 'Space Grotesk';margin:0}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:20px}.card{cursor:pointer;min-width:0}.cover{height:245px;border-radius:13px;display:grid;place-items:center;font:700 75px 'Space Grotesk';color:#ffffffb8;border:1px solid #ffffff20;overflow:hidden;background:linear-gradient(145deg,#36556a,#101b2b);transition:.2s}.card:hover .cover{transform:translateY(-5px)}.cover img{width:100%;height:100%;object-fit:cover}.card h3{font:600 16px 'Space Grotesk';margin:11px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card p{margin:0;color:var(--muted);font-size:12px}footer{text-align:center;border-top:1px solid var(--line);padding:24px;color:#748098;font-size:12px}dialog{width:min(540px,calc(100% - 24px));border:1px solid var(--line);border-radius:18px;background:#121b2d;color:white;padding:25px}dialog::backdrop{background:#050914d9;backdrop-filter:blur(4px)}label.field{display:block;margin:14px 0;font-size:13px;color:#c4cede}label.field input{display:block;margin-top:7px;width:100%;padding:12px;background:#0b1323;color:white;border:1px solid var(--line);border-radius:9px}input[type=file]{color:#9aa6bd}.submit{width:100%;margin-top:12px}.reader{width:min(1000px,calc(100% - 16px));max-width:1000px}.readerbar,.readerfoot{display:flex;align-items:center;justify-content:space-between;gap:12px}.readerstage{height:70vh;display:flex;align-items:center;justify-content:space-between;background:#080d17;border-radius:12px;padding:8px;margin:12px 0}.readerstage img{max-width:calc(100% - 80px);max-height:100%;object-fit:contain}.nav{border:0;border-radius:50%;background:#263149;color:white;font-size:27px;width:38px;height:38px}.readerfoot input{flex:1;accent-color:var(--lime)}button:disabled{opacity:.35}@media(max-width:600px){.top{padding:0 14px;gap:9px}.brand{font-size:17px}.search{width:auto;flex:1;padding:9px}.search input{font-size:12px}.add{font-size:0;padding:10px 13px}.add:after{content:'＋';font-size:18px}.hero{margin:18px 14px 45px;padding:35px 25px}.hero h1{font-size:42px}.section{padding:0 16px 50px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cover{height:215px}.head h2{font-size:25px}.readerstage{height:66vh}.nav{width:30px;height:30px;font-size:22px}}
-</style></head><body>
-<header class="top"><div class="brand"><b>漫</b> MangáBox</div><label class="search">⌕ <input id="search" placeholder="Buscar mangás..." type="search"></label><button class="add" id="openAdd">＋ Adicionar</button></header>
-<section class="hero"><div class="eyebrow">SUA BIBLIOTECA DIGITAL</div><h1>Um universo de <em>histórias</em> espera por você.</h1><p>Organize seus mangás favoritos e leia página por página, no seu ritmo.</p><a href="#biblioteca">Explorar biblioteca ↘</a></section>
-<main class="section" id="biblioteca"><div class="head"><div><div class="eyebrow">DESCUBRA SUA PRÓXIMA LEITURA</div><h2>Minha biblioteca</h2></div><span id="count" class="muted"></span></div><div id="grid" class="grid"></div><p id="empty" class="muted" hidden>Nenhum mangá encontrado.</p></main><footer>Organize suas leituras. Publique apenas obras e imagens que você tem autorização para distribuir.</footer>
-<dialog id="addDialog"><form id="addForm"><div class="head"><h2>Adicionar mangá</h2><button type="button" id="closeAdd" class="nav">×</button></div><label class="field">Nome do mangá<input id="title" required maxlength="70" placeholder="Nome da obra"></label><label class="field">Descrição<input id="description" maxlength="120" placeholder="Descrição curta"></label><label class="field">Capa<input id="cover" type="file" accept="image/*"></label><label class="field">Páginas do capítulo (selecione várias)<input id="pages" type="file" accept="image/*" multiple></label><p class="muted">Selecione as páginas na ordem correta. Nesta versão os arquivos ficam apenas nesta sessão do navegador.</p><button class="submit">Adicionar à biblioteca</button></form></dialog>
-<dialog id="reader" class="reader"><div class="readerbar"><button id="closeReader" class="nav">×</button><strong id="readerTitle">Leitor</strong><span id="pageCount" class="muted"></span></div><div class="readerstage"><button id="prev" class="nav">‹</button><img id="pageImage" alt="Página do mangá"><button id="next" class="nav">›</button></div><div class="readerfoot"><span id="pageLabel" class="muted"></span><input id="slider" type="range" min="1" max="1" value="1"></div></dialog>
+:root{--bg:#0b1020;--panel:#151e31;--muted:#9aa6bd;--fg:#f4f6fb;--lime:#b8f36b;--line:#263149}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:'DM Sans',sans-serif}
+.top{min-height:70px;display:flex;align-items:center;gap:18px;padding:12px 5%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b1020ed;z-index:3}
+.brand{font:700 22px 'Space Grotesk';white-space:nowrap}.brand b{color:var(--lime)}
+.search{margin-left:auto;display:flex;gap:8px;width:min(470px,55vw)}.search input{min-width:0;flex:1;background:var(--panel);border:1px solid var(--line);border-radius:30px;padding:11px 16px;color:white;font:inherit;outline:none}
+button{cursor:pointer}.action{border:0;border-radius:30px;background:var(--lime);padding:12px 18px;font-weight:700;color:#101827}
+.hero{margin:30px 5% 55px;padding:55px 7%;border-radius:24px;background:linear-gradient(110deg,#1b2940,#18243a 60%,#344b43)}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--lime);font-weight:bold}.hero h1{font:700 clamp(36px,6vw,60px)/1.05 'Space Grotesk';max-width:650px;margin:14px 0}.hero h1 em{color:var(--lime);font-style:normal}.hero p{color:#c2ccda;max-width:490px;line-height:1.7}
+.section{padding:0 5% 70px}.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px;gap:15px}.head h2{font:700 30px 'Space Grotesk';margin:0}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:20px}.card{cursor:pointer;min-width:0}.cover{height:245px;border-radius:13px;overflow:hidden;background:#18243a;border:1px solid #ffffff20}.cover img{width:100%;height:100%;object-fit:cover}.card:hover .cover{transform:translateY(-4px);transition:.2s}.card h3{font:600 16px 'Space Grotesk';margin:11px 0 4px}.card p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.status{margin:15px 0;color:var(--muted);font-size:13px;min-height:20px}footer{text-align:center;border-top:1px solid var(--line);padding:24px;color:#748098;font-size:12px;line-height:1.7}
+dialog{width:min(650px,calc(100% - 20px));border:1px solid var(--line);border-radius:18px;background:#121b2d;color:white;padding:22px}dialog::backdrop{background:#050914d9;backdrop-filter:blur(4px)}
+.dialoghead{display:flex;justify-content:space-between;align-items:center;gap:12px}.dialoghead h2{font:700 22px 'Space Grotesk';margin:0}.close{border:0;border-radius:50%;background:#263149;color:white;font-size:24px;width:36px;height:36px}
+.chapterlist{display:grid;gap:9px;max-height:55vh;overflow:auto;margin-top:18px}.chapter{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:12px;background:#1a263b;color:white;border:1px solid var(--line);padding:13px;border-radius:10px}.chapter:hover{border-color:var(--lime)}.chapter small{color:var(--muted)}
+.reader{width:min(1000px,calc(100% - 12px));max-width:1000px}.readerbar,.readerfoot{display:flex;align-items:center;justify-content:space-between;gap:12px}.readerstage{height:68vh;display:flex;align-items:center;justify-content:space-between;background:#080d17;border-radius:12px;padding:8px;margin:12px 0}.readerstage img{max-width:calc(100% - 80px);max-height:100%;object-fit:contain}.nav{border:0;border-radius:50%;background:#263149;color:white;font-size:27px;width:38px;height:38px;flex:none}.readerfoot input{flex:1;accent-color:var(--lime)}.credit{font-size:11px;color:#aab5c8;line-height:1.5;margin-top:10px}
+@media(max-width:600px){.top{padding:10px 14px;gap:9px;flex-wrap:wrap}.brand{font-size:18px}.search{order:2;width:100%;margin:0}.search input{font-size:13px}.action{padding:10px 13px}.hero{margin:18px 14px 42px;padding:35px 25px}.hero h1{font-size:42px}.section{padding:0 16px 50px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cover{height:215px}.head h2{font-size:25px}.readerstage{height:64vh}.nav{width:32px;height:32px;font-size:22px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><b>漫</b> MangáBox</div>
+ <form class="search" id="searchForm"><input id="search" placeholder="Buscar mangás no MangaDex..." type="search" required><button class="action">Buscar</button></form>
+</header>
+<section class="hero"><div class="eyebrow">SUA BIBLIOTECA DIGITAL</div><h1>Um universo de <em>histórias</em> espera por você.</h1><p>Encontre mangás, escolha um capítulo e continue a leitura aqui mesmo no MangáBox.</p></section>
+<main class="section" id="biblioteca">
+ <div class="head"><div><div class="eyebrow">CATÁLOGO CONECTADO</div><h2>Descobrir mangás</h2></div><span id="count" class="muted"></span></div>
+ <p id="status" class="status">Pesquise pelo nome de um mangá para começar.</p>
+ <div id="grid" class="grid"></div>
+</main>
+<footer>Catálogo e capítulos fornecidos pelo MangaDex. Créditos dos grupos de tradução são exibidos junto aos capítulos.<br>O MangáBox não hospeda os arquivos originais. Respeitamos solicitações de remoção dos grupos.<br><a href="https://mangadex.org" target="_blank" rel="noopener" style="color:var(--lime)">MangaDex</a></footer>
+
+<dialog id="chaptersDialog"><div class="dialoghead"><div><div class="eyebrow">SELECIONE PARA LER</div><h2 id="mangaTitle">Capítulos</h2></div><button class="close" id="closeChapters">×</button></div><p id="chapterStatus" class="muted"></p><div id="chapterList" class="chapterlist"></div></dialog>
+<dialog id="reader" class="reader"><div class="readerbar"><button id="closeReader" class="nav">×</button><strong id="readerTitle">Leitor</strong><span id="pageCount" class="muted"></span></div><div class="readerstage"><button id="prev" class="nav">‹</button><img id="pageImage" alt="Página do mangá"><button id="next" class="nav">›</button></div><div class="readerfoot"><span id="pageLabel" class="muted"></span><input id="slider" type="range" min="1" max="1" value="1"></div><p id="credit" class="credit"></p></dialog>
+
 <script>
-const $=id=>document.getElementById(id);let books=[{title:'A Cidade das Estrelas',description:'Uma aventura começa quando a noite cai.',symbol:'星',tone:'#34506c',pages:[]},{title:'Lâmina do Destino',description:'Coragem, mistério e grandes desafios.',symbol:'刀',tone:'#78483e',pages:[]},{title:'Jardim Secreto',description:'Uma história sobre encontros inesperados.',symbol:'花',tone:'#547d68',pages:[]}],current=null,page=0;
-function render(){let q=$('search').value.toLocaleLowerCase('pt-BR'),list=books.filter(b=>(b.title+' '+b.description).toLocaleLowerCase('pt-BR').includes(q));$('grid').replaceChildren();list.forEach(b=>{let c=document.createElement('article');c.className='card';let cover=document.createElement('div');cover.className='cover';cover.style.background=b.tone;if(b.cover){let im=document.createElement('img');im.src=b.cover;im.alt='Capa de '+b.title;cover.append(im)}else cover.textContent=b.symbol;let h=document.createElement('h3');h.textContent=b.title;let p=document.createElement('p');p.textContent=b.pages.length?b.pages.length+' páginas':'Abrir leitura';c.append(cover,h,p);c.onclick=()=>openReader(b);$('grid').append(c)});$('count').textContent=list.length+' títulos';$('empty').hidden=!!list.length}
-$('search').oninput=render;$('openAdd').onclick=()=>$('addDialog').showModal();$('closeAdd').onclick=()=>$('addDialog').close();
-$('addForm').onsubmit=async e=>{e.preventDefault();let files=[...$('pages').files],cover=$('cover').files[0],read=f=>new Promise(ok=>{let r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(f)});let b={title:$('title').value.trim(),description:$('description').value.trim(),symbol:'漫',tone:'#36556a',cover:cover?await read(cover):null,pages:await Promise.all(files.map(read))};books.unshift(b);render();$('addForm').reset();$('addDialog').close()};
-function openReader(b){current=b;page=0;$('readerTitle').textContent=b.title;$('reader').showModal();showPage()}function showPage(){let n=current.pages.length;$('pageCount').textContent=n?'Página '+(page+1)+' de '+n:'Sem páginas adicionadas';$('pageLabel').textContent=n?(page+1)+' / '+n:'0 / 0';$('slider').max=Math.max(1,n);$('slider').value=page+1;$('prev').disabled=page<=0;$('next').disabled=!n||page>=n-1;$('pageImage').hidden=!n;if(n)$('pageImage').src=current.pages[page];else $('pageImage').removeAttribute('src')}
-$('prev').onclick=()=>{if(page>0){page--;showPage()}};$('next').onclick=()=>{if(current&&page<current.pages.length-1){page++;showPage()}};$('slider').oninput=e=>{page=+e.target.value-1;showPage()};$('closeReader').onclick=()=>$('reader').close();render();
-</script></body></html>
+const WORKER_URL = "COLOQUE_A_URL_DO_SEU_CLOUDFLARE_WORKER";
+const $ = id => document.getElementById(id);
+let selectedManga = null, selectedChapter = null, pages = [], page = 0;
+function apiReady(){return WORKER_URL.startsWith("https://") && !WORKER_URL.includes("COLOQUE_");}
+function setStatus(message){$("status").textContent=message;}
+async function request(path){
+ if(!apiReady()) throw new Error("Falta configurar o endereço do Cloudflare Worker. Siga os passos de instalação.");
+ const response=await fetch(WORKER_URL.replace(/\/$/,"")+path);
+ const data=await response.json();
+ if(!response.ok || data.error) throw new Error(data.error || "Não foi possível consultar o catálogo.");
+ return data;
+}
+function escapeText(value){return String(value||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderManga(items){
+ const grid=$("grid");grid.replaceChildren();$("count").textContent=items.length+" resultados";
+ items.forEach(m=>{
+  const card=document.createElement("article");card.className="card";
+  const cover=document.createElement("div");cover.className="cover";
+  if(m.coverUrl){const img=document.createElement("img");img.src=m.coverUrl;img.alt="Capa de "+m.title;img.loading="lazy";cover.append(img);}
+  else cover.textContent="漫";
+  const title=document.createElement("h3");title.textContent=m.title;
+  const desc=document.createElement("p");desc.textContent=[m.status,m.year].filter(Boolean).join(" • ")||"Abrir capítulos";
+  card.append(cover,title,desc);card.onclick=()=>openChapters(m);grid.append(card);
+ });
+}
+$("searchForm").onsubmit=async e=>{
+ e.preventDefault();const term=$("search").value.trim();if(!term)return;
+ $("grid").replaceChildren();$("count").textContent="";setStatus("Buscando mangás...");
+ try{const result=await request("/api/manga?title="+encodeURIComponent(term));renderManga(result.data||[]);setStatus(result.data&&result.data.length?"Escolha um mangá para ver os capítulos disponíveis.":"Nenhum resultado encontrado. Tente outro nome.");}
+ catch(err){setStatus(err.message);}
+};
+async function openChapters(manga){
+ selectedManga=manga;$("mangaTitle").textContent=manga.title;$("chapterList").replaceChildren();$("chapterStatus").textContent="Carregando capítulos em português...";$("chaptersDialog").showModal();
+ try{
+  const result=await request("/api/chapters?mangaId="+encodeURIComponent(manga.id));const chapters=result.data||[];
+  $("chapterStatus").textContent=chapters.length?"Escolha um capítulo.":"Não há capítulos em português disponíveis para esta obra.";
+  chapters.forEach(ch=>{
+   const b=document.createElement("button");b.className="chapter";
+   const left=document.createElement("span");left.textContent="Capítulo "+ch.chapter+(ch.title?" — "+ch.title:"");
+   const right=document.createElement("small");right.textContent=ch.group;
+   b.append(left,right);b.onclick=()=>openChapter(ch);$("chapterList").append(b);
+  });
+ }catch(err){$("chapterStatus").textContent=err.message;}
+}
+async function openChapter(ch){
+ selectedChapter=ch;$("chapterStatus").textContent="Carregando páginas...";
+ try{
+  const result=await request("/api/chapter?id="+encodeURIComponent(ch.id));pages=result.pages||[];page=0;
+  if(!pages.length)throw new Error("Este capítulo não possui páginas disponíveis.");
+  $("chaptersDialog").close();$("readerTitle").textContent=selectedManga.title+" — Cap. "+ch.chapter;
+  $("credit").textContent="Fonte: MangaDex • Grupo de tradução: "+(result.group||ch.group||"não informado")+". Se você representa o grupo e deseja solicitar remoção, entre em contato com o MangaDex.";
+  $("reader").showModal();showPage();
+ }catch(err){$("chapterStatus").textContent=err.message;}
+}
+function showPage(){
+ const n=pages.length;$("pageCount").textContent="Página "+(page+1)+" de "+n;$("pageLabel").textContent=(page+1)+" / "+n;
+ $("slider").max=n;$("slider").value=page+1;$("prev").disabled=page<=0;$("next").disabled=page>=n-1;
+ $("pageImage").src=pages[page];
+}
+$("prev").onclick=()=>{if(page>0){page--;showPage();}};
+$("next").onclick=()=>{if(page<pages.length-1){page++;showPage();}};
+$("slider").oninput=e=>{page=Number(e.target.value)-1;showPage();};
+$("closeReader").onclick=()=>$("reader").close();
+$("closeChapters").onclick=()=>$("chaptersDialog").close();
+</script>
+</body></html>
