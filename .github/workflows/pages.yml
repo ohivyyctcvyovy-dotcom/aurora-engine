@@ -1,4 +1,4 @@
-name: Publicar Aurora Engine
+name: Publicar MangáBox
 
 on:
   push:
@@ -31,7 +31,6 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/
-          cp -R ai _site/
 
       - name: Enviar arquivos para publicação
         uses: actions/upload-pages-artifact@v3
