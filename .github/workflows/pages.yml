@@ -1,4 +1,5 @@
 name: Publicar MangáBox
+# Uma execução nova evita reutilizar artefatos de tentativas anteriores.
 
 on:
   push:
