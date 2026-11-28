@@ -1,7 +1,0 @@
-name = "aurora-engine"
-main = "src/index.js"
-compatibility_date = "2026-10-01"
-
-[[kv_namespaces]]
-binding = "AURORA_KV"
-id = "82b27da367764ec9bfef807e37cc4766"
