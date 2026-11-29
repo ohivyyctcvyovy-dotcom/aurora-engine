@@ -120,5 +120,16 @@ $("next").onclick=()=>{if(page<pages.length-1){page++;showPage();}};
 $("slider").oninput=e=>{page=Number(e.target.value)-1;showPage();};
 $("closeReader").onclick=()=>closeInsideSite($("reader"));
 $("closeChapters").onclick=()=>closeInsideSite($("chaptersDialog"));
+async function loadDiscover(){
+ setStatus("Carregando mangás populares...");
+ try{
+  const result=await request("/api/manga");
+  renderManga(result.data||[]);
+  setStatus(result.data&&result.data.length?"Mangás populares do MangaDex. Escolha uma obra para ver os capítulos.":"Nenhum mangá disponível no momento.");
+ }catch(err){
+  setStatus("Catálogo ainda não conectado: "+err.message);
+ }
+}
+loadDiscover();
 </script>
 </body></html>
