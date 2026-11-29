@@ -35,7 +35,7 @@ dialog{width:min(650px,calc(100% - 20px));border:1px solid var(--line);border-ra
  <p id="status" class="status">Pesquise pelo nome de um mangá para começar.</p>
  <div id="grid" class="grid"></div>
 </main>
-<footer>Catálogo e capítulos fornecidos pelo MangaDex. Créditos dos grupos de tradução são exibidos junto aos capítulos.<br>O MangáBox não hospeda os arquivos originais. Respeitamos solicitações de remoção dos grupos.<br><a href="https://mangadex.org" target="_blank" rel="noopener" style="color:var(--lime)">MangaDex</a></footer>
+<footer>Catálogo e capítulos fornecidos pelo MangaDex. Créditos dos grupos de tradução são exibidos junto aos capítulos.<br>O MangáBox não hospeda os arquivos originais. Respeitamos solicitações de remoção dos grupos.<br>MangaDex</footer>
 
 <dialog id="chaptersDialog"><div class="dialoghead"><div><div class="eyebrow">SELECIONE PARA LER</div><h2 id="mangaTitle">Capítulos</h2></div><button class="close" id="closeChapters">×</button></div><p id="chapterStatus" class="muted"></p><div id="chapterList" class="chapterlist"></div></dialog>
 <dialog id="reader" class="reader"><div class="readerbar"><button id="closeReader" class="nav">×</button><strong id="readerTitle">Leitor</strong><span id="pageCount" class="muted"></span></div><div class="readerstage"><button id="prev" class="nav">‹</button><img id="pageImage" alt="Página do mangá"><button id="next" class="nav">›</button></div><div class="readerfoot"><span id="pageLabel" class="muted"></span><input id="slider" type="range" min="1" max="1" value="1"></div><p id="credit" class="credit"></p></dialog>
@@ -43,7 +43,7 @@ dialog{width:min(650px,calc(100% - 20px));border:1px solid var(--line);border-ra
 <script>
 const WORKER_URL = "COLOQUE_A_URL_DO_SEU_CLOUDFLARE_WORKER";
 const $ = id => document.getElementById(id);
-let selectedManga = null, selectedChapter = null, pages = [], page = 0;
+let selectedManga = null, selectedChapter = null, pages = [], page = 0;\nfunction showInsideSite(dialog){history.pushState({mangaboxDialog:dialog.id},"","#"+dialog.id);dialog.showModal();}\nfunction closeInsideSite(dialog){if(dialog.open){dialog.close();if(location.hash==="#"+dialog.id)history.back();}}\nwindow.addEventListener("popstate",()=>{if($("reader").open){$("reader").close();}else if($("chaptersDialog").open){$("chaptersDialog").close();}});
 function apiReady(){return WORKER_URL.startsWith("https://") && !WORKER_URL.includes("COLOQUE_");}
 function setStatus(message){$("status").textContent=message;}
 async function request(path){
@@ -73,7 +73,7 @@ $("searchForm").onsubmit=async e=>{
  catch(err){setStatus(err.message);}
 };
 async function openChapters(manga){
- selectedManga=manga;$("mangaTitle").textContent=manga.title;$("chapterList").replaceChildren();$("chapterStatus").textContent="Carregando capítulos em português...";$("chaptersDialog").showModal();
+ selectedManga=manga;$("mangaTitle").textContent=manga.title;$("chapterList").replaceChildren();$("chapterStatus").textContent="Carregando capítulos em português...";showInsideSite($("chaptersDialog"));
  try{
   const result=await request("/api/chapters?mangaId="+encodeURIComponent(manga.id));const chapters=result.data||[];
   $("chapterStatus").textContent=chapters.length?"Escolha um capítulo.":"Não há capítulos em português disponíveis para esta obra.";
@@ -92,7 +92,7 @@ async function openChapter(ch){
   if(!pages.length)throw new Error("Este capítulo não possui páginas disponíveis.");
   $("chaptersDialog").close();$("readerTitle").textContent=selectedManga.title+" — Cap. "+ch.chapter;
   $("credit").textContent="Fonte: MangaDex • Grupo de tradução: "+(result.group||ch.group||"não informado")+". Se você representa o grupo e deseja solicitar remoção, entre em contato com o MangaDex.";
-  $("reader").showModal();showPage();
+  showInsideSite($("reader"));showPage();
  }catch(err){$("chapterStatus").textContent=err.message;}
 }
 function showPage(){
@@ -103,7 +103,7 @@ function showPage(){
 $("prev").onclick=()=>{if(page>0){page--;showPage();}};
 $("next").onclick=()=>{if(page<pages.length-1){page++;showPage();}};
 $("slider").oninput=e=>{page=Number(e.target.value)-1;showPage();};
-$("closeReader").onclick=()=>$("reader").close();
-$("closeChapters").onclick=()=>$("chaptersDialog").close();
+$("closeReader").onclick=()=>closeInsideSite($("reader"));
+$("closeChapters").onclick=()=>closeInsideSite($("chaptersDialog"));
 </script>
 </body></html>
