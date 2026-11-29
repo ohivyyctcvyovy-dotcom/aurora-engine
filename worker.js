@@ -46,6 +46,8 @@ export default {
           qs.set("order[followedCount]", "desc");
         }
         qs.append("contentRating[]", "safe");
+        qs.append("contentRating[]", "erotica");
+        qs.append("contentRating[]", "pornographic");
         const result = await api("/manga?" + qs.toString());
         const data = (result.data || []).map(m => {
           const cover = (m.relationships || []).find(r => r.type === "cover_art");
@@ -76,6 +78,8 @@ export default {
           "contentRating[]": "suggestive"
         });
         qs.append("contentRating[]", "safe");
+        qs.append("contentRating[]", "erotica");
+        qs.append("contentRating[]", "pornographic");
         const result = await api("/manga/" + mangaId + "/feed?" + qs.toString());
         const data = (result.data || []).map(ch => {
           const group = (ch.relationships || []).find(r => r.type === "scanlation_group");
