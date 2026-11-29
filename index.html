@@ -16,7 +16,7 @@ button{cursor:pointer}.action{border:0;border-radius:30px;background:var(--lime)
 .eyebrow{font-size:10px;letter-spacing:2px;color:var(--lime);font-weight:bold}.hero h1{font:700 clamp(36px,6vw,60px)/1.05 'Space Grotesk';max-width:650px;margin:14px 0}.hero h1 em{color:var(--lime);font-style:normal}.hero p{color:#c2ccda;max-width:490px;line-height:1.7}
 .section{padding:0 5% 70px}.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px;gap:15px}.head h2{font:700 30px 'Space Grotesk';margin:0}.muted{color:var(--muted);font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:20px}.card{cursor:pointer;min-width:0}.cover{height:245px;border-radius:13px;overflow:hidden;background:#18243a;border:1px solid #ffffff20}.cover img{width:100%;height:100%;object-fit:cover}.card:hover .cover{transform:translateY(-4px);transition:.2s}.card h3{font:600 16px 'Space Grotesk';margin:11px 0 4px}.card p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
-.status{margin:15px 0;color:var(--muted);font-size:13px;min-height:20px}footer{text-align:center;border-top:1px solid var(--line);padding:24px;color:#748098;font-size:12px;line-height:1.7}
+.status{margin:15px 0;color:var(--muted);font-size:13px;min-height:20px}.agegate{max-width:440px;text-align:center}.agegate h2{font:700 26px "Space Grotesk";margin:8px 0}.agegate p{color:#c2ccda;line-height:1.6}.ageactions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.ageactions button{padding:12px 16px;border-radius:24px;border:0;font-weight:700}.ageyes{background:var(--lime);color:#101827}.ageno{background:#263149;color:white}footer{text-align:center;border-top:1px solid var(--line);padding:24px;color:#748098;font-size:12px;line-height:1.7}
 dialog{width:min(650px,calc(100% - 20px));border:1px solid var(--line);border-radius:18px;background:#121b2d;color:white;padding:22px}dialog::backdrop{background:#050914d9;backdrop-filter:blur(4px)}
 .dialoghead{display:flex;justify-content:space-between;align-items:center;gap:12px}.dialoghead h2{font:700 22px 'Space Grotesk';margin:0}.close{border:0;border-radius:50%;background:#263149;color:white;font-size:24px;width:36px;height:36px}
 .chapterlist{display:grid;gap:9px;max-height:55vh;overflow:auto;margin-top:18px}.chapter{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:12px;background:#1a263b;color:white;border:1px solid var(--line);padding:13px;border-radius:10px}.chapter:hover{border-color:var(--lime)}.chapter small{color:var(--muted)}
@@ -37,6 +37,7 @@ dialog{width:min(650px,calc(100% - 20px));border:1px solid var(--line);border-ra
 </main>
 <footer>Catálogo e capítulos fornecidos pelo MangaDex. Créditos dos grupos de tradução são exibidos junto aos capítulos.<br>O MangáBox não hospeda os arquivos originais. Respeitamos solicitações de remoção dos grupos.<br>MangaDex</footer>
 
+<dialog id="ageGate" class="agegate"><div class="eyebrow">AVISO DE CONTEÚDO</div><h2>Área para maiores de 18 anos</h2><p>O MangáBox pode exibir obras classificadas como erotismo ou conteúdo pornográfico. Ao continuar, você declara que tem 18 anos ou mais e deseja visualizar esse conteúdo. A confirmação é apenas declaratória e não verifica sua idade.</p><div class="ageactions"><button class="ageyes" id="confirmAge">Tenho 18 anos ou mais</button><button class="ageno" id="leaveSite">Não tenho 18 anos</button></div></dialog>
 <dialog id="chaptersDialog"><div class="dialoghead"><div><div class="eyebrow">SELECIONE PARA LER</div><h2 id="mangaTitle">Capítulos</h2></div><button class="close" id="closeChapters">×</button></div><p id="chapterStatus" class="muted"></p><div id="chapterList" class="chapterlist"></div></dialog>
 <dialog id="reader" class="reader"><div class="readerbar"><button id="closeReader" class="nav">×</button><strong id="readerTitle">Leitor</strong><span id="pageCount" class="muted"></span></div><div class="readerstage"><button id="prev" class="nav">‹</button><img id="pageImage" alt="Página do mangá"><button id="next" class="nav">›</button></div><div class="readerfoot"><span id="pageLabel" class="muted"></span><input id="slider" type="range" min="1" max="1" value="1"></div><p id="credit" class="credit"></p></dialog>
 
@@ -59,7 +60,8 @@ window.addEventListener("popstate",event=>{
   if($("chaptersDialog").open)$("chaptersDialog").close();
  }
 });
-function apiReady(){return WORKER_URL.startsWith("https://") && !WORKER_URL.includes("COLOQUE_");}
+let adultConfirmed=false;
+function apiReady(){return adultConfirmed && WORKER_URL.startsWith("https://") && !WORKER_URL.includes("COLOQUE_");}
 function setStatus(message){$("status").textContent=message;}
 async function request(path){
  if(!apiReady()) throw new Error("Falta configurar o endereço do Cloudflare Worker. Siga os passos de instalação.");
@@ -130,6 +132,8 @@ async function loadDiscover(){
   setStatus("Catálogo ainda não conectado: "+err.message);
  }
 }
-loadDiscover();
+$("confirmAge").onclick=()=>{adultConfirmed=true;sessionStorage.setItem("mangabox18","yes");$("ageGate").close();loadDiscover();};
+$("leaveSite").onclick=()=>{document.body.innerHTML="<main style=\"font-family:sans-serif;color:white;background:#0b1020;min-height:100vh;padding:40px;text-align:center\"><h1>Acesso não autorizado</h1><p>Esta área é destinada a maiores de 18 anos.</p></main>";};
+if(sessionStorage.getItem("mangabox18")==="yes"){adultConfirmed=true;loadDiscover();}else $("ageGate").showModal();
 </script>
 </body></html>
