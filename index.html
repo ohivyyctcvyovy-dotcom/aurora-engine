@@ -43,7 +43,22 @@ dialog{width:min(650px,calc(100% - 20px));border:1px solid var(--line);border-ra
 <script>
 const WORKER_URL = "COLOQUE_A_URL_DO_SEU_CLOUDFLARE_WORKER";
 const $ = id => document.getElementById(id);
-let selectedManga = null, selectedChapter = null, pages = [], page = 0;\nfunction showInsideSite(dialog){history.pushState({mangaboxDialog:dialog.id},"","#"+dialog.id);dialog.showModal();}\nfunction closeInsideSite(dialog){if(dialog.open){dialog.close();if(location.hash==="#"+dialog.id)history.back();}}\nwindow.addEventListener("popstate",event=>{if(event.state&&event.state.mangaboxDialog==="chaptersDialog"){if($("reader").open)$("reader").close();}else{if($("reader").open)$("reader").close();if($("chaptersDialog").open)$("chaptersDialog").close();}});
+let selectedManga = null, selectedChapter = null, pages = [], page = 0;
+function showInsideSite(dialog){history.pushState({mangaboxDialog:dialog.id},"","#"+dialog.id);dialog.showModal();}
+function closeInsideSite(dialog){if(dialog.open)history.back();}
+window.addEventListener("popstate",event=>{
+ const view=event.state&&event.state.mangaboxDialog;
+ if(view==="chaptersDialog"){
+  if($("reader").open)$("reader").close();
+  if(!$("chaptersDialog").open)$("chaptersDialog").showModal();
+ }else if(view==="reader"){
+  if($("chaptersDialog").open)$("chaptersDialog").close();
+  if(!$("reader").open)$("reader").showModal();
+ }else{
+  if($("reader").open)$("reader").close();
+  if($("chaptersDialog").open)$("chaptersDialog").close();
+ }
+});
 function apiReady(){return WORKER_URL.startsWith("https://") && !WORKER_URL.includes("COLOQUE_");}
 function setStatus(message){$("status").textContent=message;}
 async function request(path){
