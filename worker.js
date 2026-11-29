@@ -34,14 +34,17 @@ export default {
     try {
       if (url.pathname === "/api/manga") {
         const title = (url.searchParams.get("title") || "").trim();
-        if (!title) return json({ data: [] });
         const qs = new URLSearchParams({
-          title,
           limit: "20",
           "includes[]": "cover_art",
-          "order[relevance]": "desc",
           "contentRating[]": "suggestive"
         });
+        if (title) {
+          qs.set("title", title);
+          qs.set("order[relevance]", "desc");
+        } else {
+          qs.set("order[followedCount]", "desc");
+        }
         qs.append("contentRating[]", "safe");
         const result = await api("/manga?" + qs.toString());
         const data = (result.data || []).map(m => {
