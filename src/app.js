@@ -123,11 +123,13 @@ function field(label,html){return '<div class="field"><label>'+label+'</label>'+
 function group(title,content){return '<div class="control-group"><div class="control-title">'+title+'</div>'+content+'</div>';}
 function button(label,action,primary=false){return '<button class="'+(primary?'primary-btn wide':'secondary-btn')+'" data-action="'+action+'">'+label+'</button>';}
 function renderPanel(key){
- const titleMap={create:"Visão geral",characters:"Personagens",objects:"Objetos e armas",environments:"Cenários",materials:"Materiais e texturas",animation:"Esqueleto e animação",lighting:"Iluminação",twoD:"Editor 2D"};
+ const titleMap={create:"Visão geral",assistant:"Assistente local",characters:"Personagens",objects:"Objetos e armas",environments:"Cenários",materials:"Materiais e texturas",animation:"Esqueleto e animação",lighting:"Iluminação",twoD:"Editor 2D"};
  $("panelTitle").textContent=titleMap[key]||"Visão geral";
  $("viewportTitle").textContent=key==="twoD"?"Prévia 2D":"Cena 3D";
  let html="";
- if(key==="characters"){
+ if(key==="assistant"){
+ html=group("CONVERSA COM O MOTOR PROCEDURAL",'<div class="chat-box"><div id="chatLog" class="chat-log"><div class="chat-msg assistant">Olá! Sou o assistente local do Aurora. Posso criar objetos e personagens usando comandos programados. Experimente: “crie um guerreiro”, “adicione uma espada” ou “crie uma árvore”.</div></div><div class="chat-compose"><textarea id="chatInput" rows="2" placeholder="Descreva o que deseja construir..."></textarea><button class="primary-btn" data-action="sendChat">Enviar</button></div><p class="microcopy">Este assistente usa regras e palavras-chave locais. Não é o ChatGPT, não usa IA e não envia dados para servidores.</p></div>');
+ }else if(key==="characters"){
  html=group("FORMA DO PERSONAGEM",field("Estilo",'<select id="charStyle"><option value="stylized">Estilizado</option><option value="smooth">Suave / não low-poly</option><option value="low">Low-poly</option></select>')+field("Cor da armadura",'<input id="charColor" type="color" value="#454b5d">')+field("Adicionar capa",'<select id="charCape"><option value="yes">Sim</option><option value="no">Não</option></select>')+button("Criar personagem","character",true))+group("OBSERVAÇÃO",'<p class="section-note">O personagem inicial usa peças geométricas articuladas. O controle de estilo ajusta a densidade visual; formas orgânicas avançadas e roupas personalizadas são etapas de evolução do motor.</p>');
  }else if(key==="objects"){
  html=group("BIBLIOTECA DE FORMAS",field("Tipo de objeto",'<select id="objectType"><option>Espada</option><option>Baú</option><option>Árvore</option><option>Rocha</option><option>Cubo</option><option>Esfera</option><option>Cilindro</option><option>Cone</option><option>Torus</option><option>Caixa</option></select>')+field("Cor principal",'<input id="objectColor" type="color" value="#8c83c7">')+field("Tamanho",'<input id="objectSize" type="range" min=".3" max="2.5" step=".1" value="1">')+button("Adicionar objeto","object",true))+group("OUTROS ITENS",'<p class="section-note">Use os tipos disponíveis como blocos de construção. Cada novo item aparece como elemento independente na lista da cena.</p>');
@@ -152,6 +154,7 @@ document.addEventListener("click",e=>{
  const goBtn=e.target.closest("[data-go]");if(goBtn){go(goBtn.dataset.go);return;}
  const act=e.target.closest("[data-action]");if(!act)return;
  const a=act.dataset.action;
+ if(a==="sendChat"){const input=$("chatInput");const log=$("chatLog");const text=input.value.trim();if(!text)return;const user=document.createElement("div");user.className="chat-msg user";user.textContent=text;log.append(user);const answer=document.createElement("div");answer.className="chat-msg assistant";answer.textContent=assistantCommand(text);log.append(answer);input.value="";log.scrollTop=log.scrollHeight;return;}
  if(a==="character"){const obj=makeCharacter($("charStyle").value,$("charCape").value==="yes");obj.traverse(o=>{if(o.isMesh&&o.material&&o.material.color&&o.name==="Peitoral")o.material.color.set($("charColor").value);});addToScene(obj);rig=obj.userData.bones;go("animation");}
  if(a==="object"){addToScene(addPrimitive($("objectType").value,$("objectColor").value,Number($("objectSize").value)));}
  if(a==="environment"){addToScene(makeEnvironment());}
@@ -171,6 +174,17 @@ function drawSprite(type,color,size){const c=$("spriteCanvas");c.width=c.height=
  else if(type==="potion"){x.fillStyle="#b8c4d8";x.fillRect(215,75,82,100);x.fillStyle=color;x.beginPath();x.moveTo(185,165);x.lineTo(325,165);x.lineTo(355,360);x.quadraticCurveTo(256,445,157,360);x.closePath();x.fill();x.stroke();}
  else {x.fillStyle="#d3a17b";x.beginPath();x.arc(256,145,75,0,Math.PI*2);x.fill();x.stroke();x.fillStyle=color;x.fillRect(160,225,192,190);x.strokeRect(160,225,192,190);x.fillStyle="#d3a17b";x.fillRect(105,240,65,145);x.fillRect(342,240,65,145);}
  x.restore();}
+function assistantCommand(text){
+ const t=text.toLowerCase();
+ if(/limpar cena|apagar tudo/.test(t)){clearScene();return "Cena limpa. Pode começar uma nova criação.";}
+ if(/exportar|baixar/.test(t)){return "Use os botões Exportar GLB ou Exportar OBJ abaixo da visualização 3D para salvar seu modelo.";}
+ if(/vermelh|azul|verde|dourad|preto|branco/.test(t)&&selected){
+  const colors={vermelho:"#bd454b",azul:"#426eb8",verde:"#43865a",dourado:"#c59a43",preto:"#20232b",branco:"#e5e7eb"};
+  const key=Object.keys(colors).find(k=>t.includes(k));if(key){selected.traverse(o=>{if(o.isMesh&&o.material&&o.material.color)o.material.color.set(colors[key]);});return "A cor do objeto selecionado foi alterada para "+key+".";}
+ }
+ if(/andar|correr|pular|parad/.test(t)&&rig){const a=/correr/.test(t)?"run":/pular/.test(t)?"jump":/andar/.test(t)?"walk":"idle";currentAnimation=a;return "Movimento alterado para: "+({run:"correr",jump:"pular",walk:"andar",idle:"parado"}[a])+".";}
+ return parsePrompt(text);
+}
 function parsePrompt(text){const t=text.toLowerCase();if(/guerreiro|personagem|cavaleiro|boneco|herói/.test(t)){const o=makeCharacter("stylized",/capa/.test(t));addToScene(o);return "Personagem base criado. Ajuste as cores e os acessórios no painel Personagens.";}let type="Cubo";if(/espada|arma/.test(t))type="Espada";else if(/árvore|arvore|floresta/.test(t))type="Árvore";else if(/baú|bau|caixa/.test(t))type="Baú";else if(/rocha|pedra/.test(t))type="Rocha";else if(/esfera|bola/.test(t))type="Esfera";else if(/cone/.test(t))type="Cone";addToScene(addPrimitive(type));return type+" procedural adicionado à cena. Você pode ajustar cor e tamanho na ferramenta Objetos.";}
 $("generateBtn").onclick=()=>{const text=$("promptInput").value.trim();if(!text){alert("Escreva uma descrição primeiro.");return;}const msg=parsePrompt(text);$("objectName").textContent=msg;};
 $("clearScene").onclick=clearScene;
