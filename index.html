@@ -1,139 +1,74 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1020">
-<title>MangáBox — Biblioteca de Mangás</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap');
-:root{--bg:#0b1020;--panel:#151e31;--muted:#9aa6bd;--fg:#f4f6fb;--lime:#b8f36b;--line:#263149}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:'DM Sans',sans-serif}
-.top{min-height:70px;display:flex;align-items:center;gap:18px;padding:12px 5%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b1020ed;z-index:3}
-.brand{font:700 22px 'Space Grotesk';white-space:nowrap}.brand b{color:var(--lime)}
-.search{margin-left:auto;display:flex;gap:8px;width:min(470px,55vw)}.search input{min-width:0;flex:1;background:var(--panel);border:1px solid var(--line);border-radius:30px;padding:11px 16px;color:white;font:inherit;outline:none}
-button{cursor:pointer}.action{border:0;border-radius:30px;background:var(--lime);padding:12px 18px;font-weight:700;color:#101827}
-.hero{margin:30px 5% 55px;padding:55px 7%;border-radius:24px;background:linear-gradient(110deg,#1b2940,#18243a 60%,#344b43)}
-.eyebrow{font-size:10px;letter-spacing:2px;color:var(--lime);font-weight:bold}.hero h1{font:700 clamp(36px,6vw,60px)/1.05 'Space Grotesk';max-width:650px;margin:14px 0}.hero h1 em{color:var(--lime);font-style:normal}.hero p{color:#c2ccda;max-width:490px;line-height:1.7}
-.section{padding:0 5% 70px}.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px;gap:15px}.head h2{font:700 30px 'Space Grotesk';margin:0}.muted{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:20px}.card{cursor:pointer;min-width:0}.cover{height:245px;border-radius:13px;overflow:hidden;background:#18243a;border:1px solid #ffffff20}.cover img{width:100%;height:100%;object-fit:cover}.card:hover .cover{transform:translateY(-4px);transition:.2s}.card h3{font:600 16px 'Space Grotesk';margin:11px 0 4px}.card p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
-.status{margin:15px 0;color:var(--muted);font-size:13px;min-height:20px}.agegate{max-width:440px;text-align:center}.agegate h2{font:700 26px "Space Grotesk";margin:8px 0}.agegate p{color:#c2ccda;line-height:1.6}.ageactions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.ageactions button{padding:12px 16px;border-radius:24px;border:0;font-weight:700}.ageyes{background:var(--lime);color:#101827}.ageno{background:#263149;color:white}footer{text-align:center;border-top:1px solid var(--line);padding:24px;color:#748098;font-size:12px;line-height:1.7}
-dialog{width:min(650px,calc(100% - 20px));border:1px solid var(--line);border-radius:18px;background:#121b2d;color:white;padding:22px}dialog::backdrop{background:#050914d9;backdrop-filter:blur(4px)}
-.dialoghead{display:flex;justify-content:space-between;align-items:center;gap:12px}.dialoghead h2{font:700 22px 'Space Grotesk';margin:0}.close{border:0;border-radius:50%;background:#263149;color:white;font-size:24px;width:36px;height:36px}
-.chapterlist{display:grid;gap:9px;max-height:55vh;overflow:auto;margin-top:18px}.chapter{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:12px;background:#1a263b;color:white;border:1px solid var(--line);padding:13px;border-radius:10px}.chapter:hover{border-color:var(--lime)}.chapter small{color:var(--muted)}
-.reader{width:min(1000px,calc(100% - 12px));max-width:1000px}.readerbar,.readerfoot{display:flex;align-items:center;justify-content:space-between;gap:12px}.readerstage{height:68vh;display:flex;align-items:center;justify-content:space-between;background:#080d17;border-radius:12px;padding:8px;margin:12px 0}.readerstage img{max-width:calc(100% - 80px);max-height:100%;object-fit:contain}.nav{border:0;border-radius:50%;background:#263149;color:white;font-size:27px;width:38px;height:38px;flex:none}.readerfoot input{flex:1;accent-color:var(--lime)}.credit{font-size:11px;color:#aab5c8;line-height:1.5;margin-top:10px}
-@media(max-width:600px){.top{padding:10px 14px;gap:9px;flex-wrap:wrap}.brand{font-size:18px}.search{order:2;width:100%;margin:0}.search input{font-size:13px}.action{padding:10px 13px}.hero{margin:18px 14px 42px;padding:35px 25px}.hero h1{font-size:42px}.section{padding:0 16px 50px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cover{height:215px}.head h2{font-size:25px}.readerstage{height:64vh}.nav{width:32px;height:32px;font-size:22px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10131c">
+  <meta name="description" content="Estúdio procedural 2D e 3D criado com JavaScript e Three.js.">
+  <title>Aurora Studio — Estúdio Procedural 2D/3D</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+  </script>
 </head>
 <body>
-<header class="top">
- <div class="brand"><b>漫</b> MangáBox</div>
- <form class="search" id="searchForm"><input id="search" placeholder="Buscar mangás no MangaDex..." type="search" required><button class="action">Buscar</button></form>
-</header>
-<section class="hero"><div class="eyebrow">SUA BIBLIOTECA DIGITAL</div><h1>Um universo de <em>histórias</em> espera por você.</h1><p>Encontre mangás, escolha um capítulo e continue a leitura aqui mesmo no MangáBox.</p></section>
-<main class="section" id="biblioteca">
- <div class="head"><div><div class="eyebrow">CATÁLOGO CONECTADO</div><h2>Descobrir mangás</h2></div><span id="count" class="muted"></span></div>
- <p id="status" class="status">Pesquise pelo nome de um mangá para começar.</p>
- <div id="grid" class="grid"></div>
-</main>
-<footer>Catálogo e capítulos fornecidos pelo MangaDex. Créditos dos grupos de tradução são exibidos junto aos capítulos.<br>O MangáBox não hospeda os arquivos originais. Respeitamos solicitações de remoção dos grupos.<br>MangaDex</footer>
-
-<dialog id="ageGate" class="agegate"><div class="eyebrow">AVISO DE CONTEÚDO</div><h2>Área para maiores de 18 anos</h2><p>O MangáBox pode exibir obras classificadas como erotismo ou conteúdo pornográfico. Ao continuar, você declara que tem 18 anos ou mais e deseja visualizar esse conteúdo. A confirmação é apenas declaratória e não verifica sua idade.</p><div class="ageactions"><button class="ageyes" id="confirmAge">Tenho 18 anos ou mais</button><button class="ageno" id="leaveSite">Não tenho 18 anos</button></div></dialog>
-<dialog id="chaptersDialog"><div class="dialoghead"><div><div class="eyebrow">SELECIONE PARA LER</div><h2 id="mangaTitle">Capítulos</h2></div><button class="close" id="closeChapters">×</button></div><p id="chapterStatus" class="muted"></p><div id="chapterList" class="chapterlist"></div></dialog>
-<dialog id="reader" class="reader"><div class="readerbar"><button id="closeReader" class="nav">×</button><strong id="readerTitle">Leitor</strong><span id="pageCount" class="muted"></span></div><div class="readerstage"><button id="prev" class="nav">‹</button><img id="pageImage" alt="Página do mangá"><button id="next" class="nav">›</button></div><div class="readerfoot"><span id="pageLabel" class="muted"></span><input id="slider" type="range" min="1" max="1" value="1"></div><p id="credit" class="credit"></p></dialog>
-
-<script>
-const WORKER_URL = "COLOQUE_A_URL_DO_SEU_CLOUDFLARE_WORKER";
-const $ = id => document.getElementById(id);
-let selectedManga = null, selectedChapter = null, pages = [], page = 0;
-function showInsideSite(dialog){history.pushState({mangaboxDialog:dialog.id},"","#"+dialog.id);dialog.showModal();}
-function closeInsideSite(dialog){if(dialog.open)history.back();}
-window.addEventListener("popstate",event=>{
- const view=event.state&&event.state.mangaboxDialog;
- if(view==="chaptersDialog"){
-  if($("reader").open)$("reader").close();
-  if(!$("chaptersDialog").open)$("chaptersDialog").showModal();
- }else if(view==="reader"){
-  if($("chaptersDialog").open)$("chaptersDialog").close();
-  if(!$("reader").open)$("reader").showModal();
- }else{
-  if($("reader").open)$("reader").close();
-  if($("chaptersDialog").open)$("chaptersDialog").close();
- }
-});
-let adultConfirmed=false;
-function apiReady(){return adultConfirmed && WORKER_URL.startsWith("https://") && !WORKER_URL.includes("COLOQUE_");}
-function setStatus(message){$("status").textContent=message;}
-async function request(path){
- if(!apiReady()) throw new Error("Falta configurar o endereço do Cloudflare Worker. Siga os passos de instalação.");
- const response=await fetch(WORKER_URL.replace(/\/$/,"")+path);
- const data=await response.json();
- if(!response.ok || data.error) throw new Error(data.error || "Não foi possível consultar o catálogo.");
- return data;
-}
-function escapeText(value){return String(value||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function renderManga(items){
- const grid=$("grid");grid.replaceChildren();$("count").textContent=items.length+" resultados";
- items.forEach(m=>{
-  const card=document.createElement("article");card.className="card";
-  const cover=document.createElement("div");cover.className="cover";
-  if(m.coverUrl){const img=document.createElement("img");img.src=m.coverUrl;img.alt="Capa de "+m.title;img.loading="lazy";cover.append(img);}
-  else cover.textContent="漫";
-  const title=document.createElement("h3");title.textContent=m.title;
-  const desc=document.createElement("p");desc.textContent=[m.status,m.year].filter(Boolean).join(" • ")||"Abrir capítulos";
-  card.append(cover,title,desc);card.onclick=()=>openChapters(m);grid.append(card);
- });
-}
-$("searchForm").onsubmit=async e=>{
- e.preventDefault();const term=$("search").value.trim();if(!term)return;
- $("grid").replaceChildren();$("count").textContent="";setStatus("Buscando mangás...");
- try{const result=await request("/api/manga?title="+encodeURIComponent(term));renderManga(result.data||[]);setStatus(result.data&&result.data.length?"Escolha um mangá para ver os capítulos disponíveis.":"Nenhum resultado encontrado. Tente outro nome.");}
- catch(err){setStatus(err.message);}
-};
-async function openChapters(manga){
- selectedManga=manga;$("mangaTitle").textContent=manga.title;$("chapterList").replaceChildren();$("chapterStatus").textContent="Carregando capítulos em português...";showInsideSite($("chaptersDialog"));
- try{
-  const result=await request("/api/chapters?mangaId="+encodeURIComponent(manga.id));const chapters=result.data||[];
-  $("chapterStatus").textContent=chapters.length?"Escolha um capítulo.":"Não há capítulos em português disponíveis para esta obra.";
-  chapters.forEach(ch=>{
-   const b=document.createElement("button");b.className="chapter";
-   const left=document.createElement("span");left.textContent="Capítulo "+ch.chapter+(ch.title?" — "+ch.title:"");
-   const right=document.createElement("small");right.textContent=ch.group;
-   b.append(left,right);b.onclick=()=>openChapter(ch);$("chapterList").append(b);
-  });
- }catch(err){$("chapterStatus").textContent=err.message;}
-}
-async function openChapter(ch){
- selectedChapter=ch;$("chapterStatus").textContent="Carregando páginas...";
- try{
-  const result=await request("/api/chapter?id="+encodeURIComponent(ch.id));pages=result.pages||[];page=0;
-  if(!pages.length)throw new Error("Este capítulo não possui páginas disponíveis.");
-  $("chaptersDialog").close();$("readerTitle").textContent=selectedManga.title+" — Cap. "+ch.chapter;
-  $("credit").textContent="Fonte: MangaDex • Grupo de tradução: "+(result.group||ch.group||"não informado")+". Se você representa o grupo e deseja solicitar remoção, entre em contato com o MangaDex.";
-  showInsideSite($("reader"));showPage();
- }catch(err){$("chapterStatus").textContent=err.message;}
-}
-function showPage(){
- const n=pages.length;$("pageCount").textContent="Página "+(page+1)+" de "+n;$("pageLabel").textContent=(page+1)+" / "+n;
- $("slider").max=n;$("slider").value=page+1;$("prev").disabled=page<=0;$("next").disabled=page>=n-1;
- $("pageImage").src=pages[page];
-}
-$("prev").onclick=()=>{if(page>0){page--;showPage();}};
-$("next").onclick=()=>{if(page<pages.length-1){page++;showPage();}};
-$("slider").oninput=e=>{page=Number(e.target.value)-1;showPage();};
-$("closeReader").onclick=()=>closeInsideSite($("reader"));
-$("closeChapters").onclick=()=>closeInsideSite($("chaptersDialog"));
-async function loadDiscover(){
- setStatus("Carregando mangás populares...");
- try{
-  const result=await request("/api/manga");
-  renderManga(result.data||[]);
-  setStatus(result.data&&result.data.length?"Mangás populares do MangaDex. Escolha uma obra para ver os capítulos.":"Nenhum mangá disponível no momento.");
- }catch(err){
-  setStatus("Catálogo ainda não conectado: "+err.message);
- }
-}
-$("confirmAge").onclick=()=>{adultConfirmed=true;sessionStorage.setItem("mangabox18","yes");$("ageGate").close();loadDiscover();};
-$("leaveSite").onclick=()=>{document.body.innerHTML="<main style=\"font-family:sans-serif;color:white;background:#0b1020;min-height:100vh;padding:40px;text-align:center\"><h1>Acesso não autorizado</h1><p>Esta área é destinada a maiores de 18 anos.</p></main>";};
-if(sessionStorage.getItem("mangabox18")==="yes"){adultConfirmed=true;loadDiscover();}else $("ageGate").showModal();
-</script>
-</body></html>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">A</span><span>AURORA <b>STUDIO</b><small>PROCEDURAL WORKSHOP</small></span></a>
+    <div class="top-actions"><span class="engine-status"><i></i> Motor local ativo</span><button id="helpBtn" class="icon-btn" aria-label="Ajuda">?</button></div>
+  </header>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="side-label">ESPAÇO DE TRABALHO</div>
+      <button class="nav-item active" data-panel="create"><span>✦</span> Visão geral</button>
+      <div class="side-label">FERRAMENTAS</div>
+      <button class="nav-item" data-panel="characters"><span>♙</span> Personagens</button>
+      <button class="nav-item" data-panel="objects"><span>⬡</span> Objetos e armas</button>
+      <button class="nav-item" data-panel="environments"><span>▧</span> Cenários</button>
+      <button class="nav-item" data-panel="materials"><span>◈</span> Materiais e texturas</button>
+      <button class="nav-item" data-panel="animation"><span>⌁</span> Esqueleto e animação</button>
+      <button class="nav-item" data-panel="lighting"><span>☼</span> Iluminação</button>
+      <button class="nav-item" data-panel="twoD"><span>▣</span> Editor 2D</button>
+      <div class="side-spacer"></div>
+      <div class="sidebar-note"><b>100% procedural</b><span>Geometria e materiais gerados por código no navegador. Sem IA e sem chave de API.</span></div>
+    </aside>
+    <main class="main">
+      <section class="welcome-row">
+        <div><div class="eyebrow">ESTÚDIO CRIATIVO</div><h1>Construa seu universo.</h1><p>Crie modelos, materiais e animações com ferramentas procedurais.</p></div>
+        <div class="project-chip"><span class="live-dot"></span> Projeto local <b>Sem nuvem</b></div>
+      </section>
+      <section class="workspace">
+        <div class="viewport-column">
+          <div class="panel viewport-panel">
+            <div class="panel-head"><div><span class="eyebrow">PRÉ-VISUALIZAÇÃO</span><h2 id="viewportTitle">Cena 3D</h2></div><div class="viewport-tools"><button id="gridToggle" class="small-btn active">Grade</button><button id="resetView" class="small-btn">Centralizar</button><button id="fullscreen" class="small-btn">Expandir</button></div></div>
+            <div id="viewport" class="viewport"><div class="viewport-hint" id="viewportHint">Arraste para orbitar · pinça ou roda para zoom</div><div class="loading-scene" id="loadingScene">Preparando motor 3D…</div></div>
+            <div class="viewport-footer"><span id="objectName">Nenhum objeto selecionado</span><span id="meshStats">0 vértices · 0 faces</span></div>
+          </div>
+          <div class="panel prompt-panel">
+            <div class="panel-head"><div><span class="eyebrow">CONSTRUTOR POR TEXTO</span><h2>Descreva o que deseja criar</h2></div><span class="tag">Regras + JavaScript</span></div>
+            <div class="prompt-line"><textarea id="promptInput" rows="2" placeholder="Ex.: guerreiro de fantasia com capacete, espada e capa vermelha…"></textarea><button id="generateBtn" class="primary-btn">Gerar modelo <span>↗</span></button></div>
+            <p class="microcopy">O interpretador local identifica palavras-chave e combina formas geométricas. Não é um modelo de IA; descrições livres podem precisar de ajustes nos controles.</p>
+          </div>
+        </div>
+        <aside class="inspector-column">
+          <section class="panel inspector-panel">
+            <div class="panel-head"><div><span class="eyebrow">PAINEL DE CONTROLE</span><h2 id="panelTitle">Visão geral</h2></div><span class="dots">•••</span></div>
+            <div id="panelContent" class="panel-content">
+              <div class="welcome-card"><div class="welcome-icon">✧</div><h3>Seu estúdio está pronto</h3><p>Escolha uma ferramenta ao lado para começar. Cada área tem seus próprios controles para manter o espaço organizado.</p></div>
+              <div class="quick-grid">
+                <button data-go="characters"><span>♙</span><b>Personagem</b><small>Corpo e acessórios</small></button>
+                <button data-go="objects"><span>⬡</span><b>Objeto</b><small>Armas e itens</small></button>
+                <button data-go="materials"><span>◈</span><b>Textura</b><small>Materiais por código</small></button>
+                <button data-go="twoD"><span>▣</span><b>Arte 2D</b><small>Sprites e formas</small></button>
+              </div>
+            </div>
+          </section>
+          <section class="panel layers-panel"><div class="panel-head"><div><span class="eyebrow">CENA ATUAL</span><h2>Elementos</h2></div><button id="clearScene" class="text-btn">Limpar</button></div><div id="layerList" class="layer-list"><div class="empty-state">Sua cena está vazia.</div></div></section>
+        </aside>
+      </section>
+      <footer> Aurora Studio · Geração procedural local · Seus arquivos permanecem no seu dispositivo até serem exportados.</footer>
+    </main>
+  </div>
+  <dialog id="helpDialog" class="help-dialog"><div class="panel-head"><div><span class="eyebrow">GUIA RÁPIDO</span><h2>Como usar o Aurora Studio</h2></div><button class="icon-btn" id="closeHelp">×</button></div><p>Este estúdio constrói conteúdo usando algoritmos e geometrias programadas. Escolha uma categoria, ajuste os parâmetros e gere o resultado.</p><ul><li>Use o mouse ou toque para girar e aproximar a câmera.</li><li>Use os controles de cada ferramenta para alterar forma, escala e material.</li><li>Exporte modelos 3D em GLB ou OBJ. A arte 2D pode ser salva em PNG.</li><li>O modo de animação oferece um rig procedural básico e movimentos de demonstração.</li></ul><p class="microcopy">Não há conexão com ChatGPT ou geração por IA nesta versão. O construtor por texto é um interpretador local de comandos predefinidos.</p></dialog>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
