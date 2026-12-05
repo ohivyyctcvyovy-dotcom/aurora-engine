@@ -193,7 +193,89 @@ function assistantCommand(text){
  if(/andar|correr|pular|parad/.test(t)&&rig){const a=/correr/.test(t)?"run":/pular/.test(t)?"jump":/andar/.test(t)?"walk":"idle";currentAnimation=a;return "Movimento alterado para: "+({run:"correr",jump:"pular",walk:"andar",idle:"parado"}[a])+".";}
  return parsePrompt(text);
 }
-function parsePrompt(text){const t=text.toLowerCase();if(/guerreiro|personagem|cavaleiro|boneco|herói/.test(t)){const animal=/animal|fera|lobo|raposa|gato|canino/.test(t),tail=/cauda|rabo/.test(t),nocturnal=/noturno|noturna|noite|lua|sombr/.test(t);const o=makeCharacter("stylized",/capa/.test(t),animal,tail,nocturnal);addToScene(o);return "Personagem estilizado criado na cena, com "+(animal?"traços animais, ":"")+(tail?"cauda, ":"")+(nocturnal?"paleta noturna.":"acabamento padrão.");}let type="Cubo";if(/relíquia|reliquia|artefato/.test(t))type="Relíquia";else if(/árvore|arvore|floresta/.test(t))type="Árvore";else if(/baú|bau|caixa/.test(t))type="Baú";else if(/rocha|pedra/.test(t))type="Rocha";else if(/esfera|bola/.test(t))type="Esfera";else if(/cone/.test(t))type="Cone";addToScene(addPrimitive(type));return type+" procedural adicionado à cena. Você pode ajustar cor e tamanho na ferramenta Objetos.";}
+
+function makeProceduralChest(prompt){
+ const t=prompt.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");
+ const g=new THREE.Group();g.name="Bau procedural "+(++objectCounter);
+ const hasGold=/dourad|ouro|gold/.test(t),hasSilver=/pratead|prata|silver/.test(t);
+ const woodColor=/negro|preto|escuro/.test(t)?"#292832":/vermelh/.test(t)?"#713b35":/claro|marfim/.test(t)?"#b99a70":"#795039";
+ const trimColor=hasGold?"#d6a84f":hasSilver?"#c5d0df":/bronze/.test(t)?"#9b6738":"#a77b45";
+ const wood=material(woodColor,.72,.08),trim=material(trimColor,.34,.72),dark=material("#30251f",.86,.05);
+ const W=1.65,D=1.12;
+ addPart(g,new THREE.BoxGeometry(W,.78,D),wood,"Corpo principal do baú",[0,.52,0]);
+ // Tampa arqueada extrudida: a silhueta é construída a partir da descrição, não de um modelo importado.
+ const profile=new THREE.Shape();
+ profile.moveTo(-W/2,.0);profile.lineTo(W/2,.0);profile.lineTo(W/2,.27);
+ profile.absarc(0,.27,W/2,0,Math.PI,false);profile.lineTo(-W/2,0);
+ const lidGeo=new THREE.ExtrudeGeometry(profile,{depth:D,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.035,bevelThickness:.035,curveSegments:16});
+ lidGeo.translate(0,0,-D/2);
+ const lid=mesh(lidGeo,wood,"Tampa arqueada");lid.position.y=.91;g.add(lid);
+ // Tábuas frontais e traseiras, molduras, ferragens e rebites.
+ for(let i=0;i<5;i++){
+  const x=-.62+i*.31;
+  addPart(g,new THREE.BoxGeometry(.018,.66,.018),dark,"Junta entre tábuas",[x,.52,D/2+.012]);
+ }
+ for(const x of [-.58,.58]){
+  addPart(g,new THREE.BoxGeometry(.105,1.13,D+.06),trim,"Cinta metálica frontal",[x,.78,D/2+.035]);
+  addPart(g,new THREE.BoxGeometry(.105,1.13,.07),trim,"Cinta lateral",[x,.78,0]);
+  for(const y of [.36,.72,1.08]){
+   const rivet=addPart(g,new THREE.SphereGeometry(.035,10,8),trim,"Rebite ornamental",[x,y,D/2+.085]);
+  }
+ }
+ addPart(g,new THREE.BoxGeometry(.34,.34,.075),trim,"Placa da fechadura",[0,.55,D/2+.075]);
+ addPart(g,new THREE.BoxGeometry(.09,.18,.035),dark,"Entrada da fechadura",[0,.54,D/2+.12]);
+ addPart(g,new THREE.TorusGeometry(.075,.018,8,20),trim,"Argola da fechadura",[0,.43,D/2+.12]);
+ for(const x of [-.62,.62])for(const z of [-.38,.38]){
+  addPart(g,new THREE.BoxGeometry(.22,.16,.22),dark,"Pé reforçado",[x,.12,z]);
+ }
+ if(/ornament|runas|simbolo|insignia|brasao/.test(t)){
+  addPart(g,new THREE.TorusGeometry(.23,.035,10,32),trim,"Emblema circular",[0,1.34,D/2+.035]);
+  addPart(g,new THREE.OctahedronGeometry(.14,1),trim,"Joia do emblema",[0,1.34,D/2+.08]);
+ }
+ if(/cadeado|trancad/.test(t))addPart(g,new THREE.BoxGeometry(.2,.22,.1),dark,"Cadeado",[0,.3,D/2+.12]);
+ if(/grande|gigante|enorme/.test(t))g.scale.setScalar(1.28);
+ if(/pequeno|miniatura/.test(t))g.scale.setScalar(.72);
+ return g;
+}
+function makeProceduralSword(prompt){
+ const t=prompt.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");
+ const g=new THREE.Group();g.name="Espada procedural "+(++objectCounter);
+ const bladeColor=/sombria|negra|escura/.test(t)?"#42465a":/dourad/.test(t)?"#d4ad58":"#bfcbd8";
+ const blade=material(bladeColor,.25,.82),grip=material(/vermelh/.test(t)?"#713b35":"#49342b",.75,.08),gold=material("#c79a4d",.35,.7);
+ addPart(g,new THREE.BoxGeometry(.16,1.55,.075),blade,"Lâmina central",[0,1.12,0]);
+ addPart(g,new THREE.ConeGeometry(.115,.38,4),blade,"Ponta da lâmina",[0,2.08,0]);
+ addPart(g,new THREE.BoxGeometry(.62,.13,.16),gold,"Guarda",[0,.34,0]);
+ addPart(g,new THREE.CylinderGeometry(.085,.09,.55,10),grip,"Empunhadura",[0,.0,0]);
+ addPart(g,new THREE.SphereGeometry(.14,12,8),gold,"Pomo",[0,-.34,0]);
+ if(/runa|magica|magico|encantad/.test(t))addPart(g,new THREE.OctahedronGeometry(.13,1),material("#69bde0",.2,.55),"Cristal mágico",[0,1.2,.08]);
+ return g;
+}
+function parsePrompt(text){
+ const raw=text.trim(),t=raw.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");
+ if(/guerreiro|personagem|cavaleiro|boneco|heroi|criatura|monstro/.test(t)){
+  const animal=/animal|fera|lobo|raposa|gato|canino|raptor/.test(t),tail=/cauda|rabo/.test(t),nocturnal=/noturno|noturna|noite|lua|sombr/.test(t);
+  const o=makeCharacter("stylized",/capa|manto/.test(t),animal,tail,nocturnal);
+  if(/dourad|ouro/.test(t))o.traverse(m=>{if(m.isMesh&&m.material&&m.material.color&&/Ombreira|Viseira/.test(m.name))m.material.color.set("#d6a84f");});
+  if(/vermelh/.test(t))o.traverse(m=>{if(m.isMesh&&m.name==="Peitoral")m.material.color.set("#813e43");});
+  addToScene(o);return "Personagem montado por componentes procedurais a partir das características reconhecidas no texto.";
+ }
+ if(/bau|arca|ba[uú] de tesouro/.test(t)){addToScene(makeProceduralChest(raw));return "Baú construído com corpo, tampa arqueada, tábuas, cintas, rebites e fechadura; materiais e ornamentos ajustados ao texto.";}
+ if(/espada|lamina|sabre/.test(t)){addToScene(makeProceduralSword(raw));return "Espada construída por componentes procedurais, com lâmina, ponta, guarda, empunhadura e pomo.";}
+ let type="Cubo";
+ if(/reliquia|artefato|cristal/.test(t))type="Relíquia";
+ else if(/arvore|floresta/.test(t))type="Árvore";
+ else if(/rocha|pedra/.test(t))type="Rocha";
+ else if(/esfera|bola/.test(t))type="Esfera";
+ else if(/cone/.test(t))type="Cone";
+ else if(/cilindro/.test(t))type="Cilindro";
+ else if(/anel|torus/.test(t))type="Torus";
+ const color=/vermelh/.test(t)?"#a94747":/azul/.test(t)?"#477db5":/verde/.test(t)?"#4d9369":/dourad|ouro/.test(t)?"#c99b43":/pratead|prata/.test(t)?"#bfc8d5":/preto|negro/.test(t)?"#292b35":/roxo|violet/.test(t)?"#7653a8":"#8c83c7";
+ const size=/gigante|enorme|grande/.test(t)?1.7:/pequeno|miniatura/.test(t)?.65:1;
+ addToScene(addPrimitive(type,color,size));
+ return type+" construído proceduralmente. O texto também ajustou a cor e a escala reconhecidas.";
+}
+
+
 
 const BRIDGE_URL="https://raw.githubusercontent.com/ohivyyctcvyovy-dotcom/aurora-engine/aurora-requests/bridge/inbox.json";
 function setBridgeStatus(message){const el=$("bridgeStatus");if(el)el.textContent=message;}
