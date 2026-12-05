@@ -6,7 +6,7 @@ Aplicação web de criação procedural construída com JavaScript e Three.js. O
 - Visualizador 3D com órbita, zoom, grade, luz e sombras.
 - Construtor local por palavras-chave para criar personagens e objetos-base.
 - Personagem procedural articulado com movimentos demonstrativos: parado, andar, correr e pular.
-- Biblioteca inicial de objetos: espada, baú, árvore, rocha, cubo, esfera, cilindro, cone e anel.
+- Biblioteca inicial de objetos: relíquia decorativa, baú, árvore, rocha, cubo, esfera, cilindro, cone e anel.
 - Cenário procedural de ilha com vegetação e rochas.
 - Texturas procedurais em canvas: granulado, madeira, pedra e tecido.
 - Editor 2D para sprites simples e exportação PNG.
