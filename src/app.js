@@ -87,7 +87,7 @@ function makeCharacter(style="stylized",cape=false){
  const legR=new THREE.Group();legR.position.set(.23,.9,0);root.add(legR);bone.legR=legR;
  addPart(legR,new THREE.CapsuleGeometry(.17,.66,4,8),cloth,"Perna direita",[0,-.42,0]);
  addPart(legR,new THREE.BoxGeometry(.34,.18,.52),armor,"Bota direita",[0,-.82,.1]);
- if(cape){const capeMesh=addPart(torso,new THREE.ConeGeometry(.62,1.35,4,1,true),cloth,[0,.05,-.48],[0,0,0]);capeMesh.rotation.x=Math.PI/2;capeMesh.scale.set(1,1,.45);}
+ if(cape){const capeMesh=addPart(torso,new THREE.ConeGeometry(.62,1.35,4,1,true),cloth,"Capa",[0,.05,-.48],[1,1,.45]);capeMesh.rotation.x=Math.PI/2;}
  const sword=new THREE.Group();sword.position.set(.55,-.5,.02);armR.add(sword);makeSword(sword,steelMaterial(),.65);
  root.userData.bones=bone;root.userData.kind="character";
  return root;
