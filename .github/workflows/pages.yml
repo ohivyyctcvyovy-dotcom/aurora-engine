@@ -1,20 +1,15 @@
-name: Publicar MangáBox
-# Uma execução nova evita reutilizar artefatos de tentativas anteriores.
-
+name: Publicar Aurora Studio
 on:
   push:
     branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
 concurrency:
   group: pages
   cancel-in-progress: true
-
 jobs:
   deploy:
     environment:
@@ -24,20 +19,17 @@ jobs:
     steps:
       - name: Baixar código
         uses: actions/checkout@v4
-
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
-
       - name: Preparar arquivos do site
         run: |
           mkdir -p _site
-          cp index.html _site/
-
+          cp index.html styles.css _site/
+          cp -R src _site/src
       - name: Enviar arquivos para publicação
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
-
       - name: Publicar site
         id: deployment
         uses: actions/deploy-pages@v4
