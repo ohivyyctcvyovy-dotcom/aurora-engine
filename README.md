@@ -32,3 +32,11 @@ O workflow em `.github/workflows/pages.yml` publica os arquivos do projeto no Gi
 
 ## Uso
 Abra o site, escolha uma categoria na barra lateral, configure os parâmetros e gere seu conteúdo. Exporte o modelo quando estiver pronto.
+
+## Ponte de pedidos do ChatGPT (sem API paga de IA)
+- Abra o Aurora Studio pelo endereço com `?bridge=aurora-inbox) para ativar a consulta da caixa de entrada.
+- O editor consulta a cada 5 segundos o arquivo público `bridge/inbox.json`, mantido na branch `aurora-requests`.
+- Quando um pedido novo chega, o navegador interpreta a descrição com o gerador procedural existente e adiciona o resultado à cena.
+- O editor precisa permanecer aberto para receber pedidos em tempo real; se for aberto depois, recebe o último pedido pendente.
+- **Privacidade:** o repositório é público. As descrições enviadas à caixa de entrada ficam visíveis publicamente no GitHub. Não envie dados pessoais ou informações privadas.
+- Esta ponte não transforma o gerador em IA: pedidos fora das formas e regras que o motor conhece ainda podem produzir um objeto aproximado.
