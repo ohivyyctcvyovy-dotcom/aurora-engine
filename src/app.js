@@ -63,17 +63,22 @@ function makeChest(g,mat,s=1){
  addPart(g,new THREE.BoxGeometry(.2*s,.24*s,.06*s),gold,"Fecho",[0,.48*s,.53*s]);
 }
 function makeCrate(g,mat,s=1){addPart(g,new THREE.BoxGeometry(1.3*s,1.3*s,1.3*s),mat,"Caixa",[0,.65*s,0]);}
-function makeCharacter(style="stylized",cape=false){
+function makeCharacter(style="stylized",cape=false,animal=false,tail=false,nocturnal=false){
  const root=new THREE.Group();root.name="Personagem "+(++objectCounter);
- const colors={skin:"#bd8f72",armor:"#454b5d",cloth:"#7657a8",accent:"#c49b55"};
+ const colors=nocturnal?{skin:"#8b829b",armor:"#20283f",cloth:"#353451",accent:"#b9c8e8"}:{skin:"#bd8f72",armor:"#454b5d",cloth:"#7657a8",accent:"#c49b55"};
  const skin=makeMat(colors.skin),armor=makeMat(colors.armor),cloth=makeMat(colors.cloth),gold=material(colors.accent,.4,.65);
  const bone={};
  const torso=new THREE.Group();torso.position.y=1.45;root.add(torso);bone.torso=torso;
  addPart(torso,new THREE.CapsuleGeometry(.42,.55,5,10),armor,"Peitoral",[0,.25,0],[1,.95,.7]);
  addPart(torso,new THREE.SphereGeometry(.28,16,12),skin,"Cabeça",[0,1.02,0],[.86,1,.8]);
  addPart(torso,new THREE.CylinderGeometry(.31,.38,.15,8),gold,"Ombreira",[0,.78,0],[1.4,1,1]);
- const helmet=addPart(torso,new THREE.SphereGeometry(.34,12,8,0,Math.PI*2,0,Math.PI*.62),armor,"Capacete",[0,1.1,0],[1.05,1.1,1]);
+ addPart(torso,new THREE.SphereGeometry(.34,12,8,0,Math.PI*2,0,Math.PI*.62),armor,"Capacete",[0,1.1,0],[1.05,1.1,1]);
  addPart(torso,new THREE.BoxGeometry(.42,.12,.12),gold,"Viseira",[0,1.02,.25]);
+ if(animal){
+  const earMat=nocturnal?material("#596080") : armor;
+  const earL=addPart(torso,new THREE.ConeGeometry(.13,.42,8),earMat,"Orelha animal esquerda",[-.2,1.42,0],[1,.8,1]);earL.rotation.z=.22;
+  const earR=addPart(torso,new THREE.ConeGeometry(.13,.42,8),earMat,"Orelha animal direita",[.2,1.42,0],[1,.8,1]);earR.rotation.z=-.22;
+ }
  const armL=new THREE.Group();armL.position.set(-.52,.68,0);torso.add(armL);bone.armL=armL;
  addPart(armL,new THREE.CapsuleGeometry(.13,.58,4,8),armor,"Braço esquerdo",[0,-.35,0]);
  addPart(armL,new THREE.SphereGeometry(.14,12,8),skin,"Mão esquerda",[0,-.76,0]);
@@ -87,7 +92,11 @@ function makeCharacter(style="stylized",cape=false){
  addPart(legR,new THREE.CapsuleGeometry(.17,.66,4,8),cloth,"Perna direita",[0,-.42,0]);
  addPart(legR,new THREE.BoxGeometry(.34,.18,.52),armor,"Bota direita",[0,-.82,.1]);
  if(cape){const capeMesh=addPart(torso,new THREE.ConeGeometry(.62,1.35,4,1,true),cloth,"Capa",[0,.05,-.48],[1,1,.45]);capeMesh.rotation.x=Math.PI/2;}
-
+ if(tail){
+  const tailCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,.12,-.38),new THREE.Vector3(.08,-.05,-.72),new THREE.Vector3(.28,-.2,-1.02),new THREE.Vector3(.42,-.05,-1.22)]);
+  const tailMesh=mesh(new THREE.TubeGeometry(tailCurve,18,.085,8,false),nocturnal?material("#55516f"):cloth,"Cauda animal");torso.add(tailMesh);
+  addPart(torso,new THREE.SphereGeometry(.13,10,8),nocturnal?material("#b9c8e8",.35,.4):gold,"Ponta da cauda",[.42,-.05,-1.22]);
+ }
  root.userData.bones=bone;root.userData.kind="character";
  return root;
 }
@@ -184,7 +193,7 @@ function assistantCommand(text){
  if(/andar|correr|pular|parad/.test(t)&&rig){const a=/correr/.test(t)?"run":/pular/.test(t)?"jump":/andar/.test(t)?"walk":"idle";currentAnimation=a;return "Movimento alterado para: "+({run:"correr",jump:"pular",walk:"andar",idle:"parado"}[a])+".";}
  return parsePrompt(text);
 }
-function parsePrompt(text){const t=text.toLowerCase();if(/guerreiro|personagem|cavaleiro|boneco|herói/.test(t)){const o=makeCharacter("stylized",/capa/.test(t));addToScene(o);return "Personagem base criado. Ajuste as cores e os acessórios no painel Personagens.";}let type="Cubo";if(/relíquia|reliquia|artefato/.test(t))type="Relíquia";else if(/árvore|arvore|floresta/.test(t))type="Árvore";else if(/baú|bau|caixa/.test(t))type="Baú";else if(/rocha|pedra/.test(t))type="Rocha";else if(/esfera|bola/.test(t))type="Esfera";else if(/cone/.test(t))type="Cone";addToScene(addPrimitive(type));return type+" procedural adicionado à cena. Você pode ajustar cor e tamanho na ferramenta Objetos.";}
+function parsePrompt(text){const t=text.toLowerCase();if(/guerreiro|personagem|cavaleiro|boneco|herói/.test(t)){const animal=/animal|fera|lobo|raposa|gato|canino/.test(t),tail=/cauda|rabo/.test(t),nocturnal=/noturno|noturna|noite|lua|sombr/.test(t);const o=makeCharacter("stylized",/capa/.test(t),animal,tail,nocturnal);addToScene(o);return "Personagem estilizado criado na cena, com "+(animal?"traços animais, ":"")+(tail?"cauda, ":"")+(nocturnal?"paleta noturna.":"acabamento padrão.");}let type="Cubo";if(/relíquia|reliquia|artefato/.test(t))type="Relíquia";else if(/árvore|arvore|floresta/.test(t))type="Árvore";else if(/baú|bau|caixa/.test(t))type="Baú";else if(/rocha|pedra/.test(t))type="Rocha";else if(/esfera|bola/.test(t))type="Esfera";else if(/cone/.test(t))type="Cone";addToScene(addPrimitive(type));return type+" procedural adicionado à cena. Você pode ajustar cor e tamanho na ferramenta Objetos.";}
 
 const BRIDGE_URL="https://raw.githubusercontent.com/ohivyyctcvyovy-dotcom/aurora-engine/aurora-requests/bridge/inbox.json";
 function setBridgeStatus(message){const el=$("bridgeStatus");if(el)el.textContent=message;}
