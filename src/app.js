@@ -185,6 +185,28 @@ function assistantCommand(text){
  return parsePrompt(text);
 }
 function parsePrompt(text){const t=text.toLowerCase();if(/guerreiro|personagem|cavaleiro|boneco|herói/.test(t)){const o=makeCharacter("stylized",/capa/.test(t));addToScene(o);return "Personagem base criado. Ajuste as cores e os acessórios no painel Personagens.";}let type="Cubo";if(/relíquia|reliquia|artefato/.test(t))type="Relíquia";else if(/árvore|arvore|floresta/.test(t))type="Árvore";else if(/baú|bau|caixa/.test(t))type="Baú";else if(/rocha|pedra/.test(t))type="Rocha";else if(/esfera|bola/.test(t))type="Esfera";else if(/cone/.test(t))type="Cone";addToScene(addPrimitive(type));return type+" procedural adicionado à cena. Você pode ajustar cor e tamanho na ferramenta Objetos.";}
+
+const BRIDGE_URL="https://raw.githubusercontent.com/ohivyyctcvyovy-dotcom/aurora-engine/aurora-requests/bridge/inbox.json";
+function setBridgeStatus(message){const el=$("bridgeStatus");if(el)el.textContent=message;}
+async function checkAuroraInbox(){
+ if(new URLSearchParams(location.search).get("bridge")!=="aurora-inbox"){setBridgeStatus("Ponte ChatGPT: desligada");return;}
+ try{
+  const response=await fetch(BRIDGE_URL+"?t="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw new Error("Inbox indisponível");
+  const request=await response.json();
+  if(request.requestId&&request.prompt&&localStorage.getItem("aurora-last-request-id")!==request.requestId){
+   setBridgeStatus("Ponte ChatGPT: criando item...");
+   const result=parsePrompt(request.prompt);
+   localStorage.setItem("aurora-last-request-id",request.requestId);
+   $("objectName").textContent=result;
+   setBridgeStatus("Ponte ChatGPT: item recebido");
+  }else setBridgeStatus("Ponte ChatGPT: conectada");
+ }catch(error){setBridgeStatus("Ponte ChatGPT: sem conexão");}
+}
+if(new URLSearchParams(location.search).get("bridge")==="aurora-inbox"){
+ checkAuroraInbox();
+ setInterval(checkAuroraInbox,5000);
+}
 $("generateBtn").onclick=()=>{const text=$("promptInput").value.trim();if(!text){alert("Escreva uma descrição primeiro.");return;}const msg=parsePrompt(text);$("objectName").textContent=msg;};
 $("clearScene").onclick=clearScene;
 $("gridToggle").onclick=()=>{grid.visible=!grid.visible;$("gridToggle").classList.toggle("active",grid.visible);};
