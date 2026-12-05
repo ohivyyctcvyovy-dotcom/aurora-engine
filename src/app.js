@@ -37,19 +37,18 @@ function addPrimitive(type,color="#8c83c7",size=1){
  else if(type==="Cilindro")addPart(group,new THREE.CylinderGeometry(s*.55,s*.55,s*1.8,24),mat,"Cilindro",[0,s*.9,0]);
  else if(type==="Cone")addPart(group,new THREE.ConeGeometry(s*.7,s*1.8,24),mat,"Cone",[0,s*.9,0]);
  else if(type==="Torus")addPart(group,new THREE.TorusGeometry(s*.7,s*.18,12,40),mat,"Anel",[0,s,0]);
- else if(type==="Espada")makeSword(group,mat,s);
+ else if(type==="Relíquia")makeRelic(group,mat,s);
  else if(type==="Árvore")makeTree(group,mat,s);
  else if(type==="Rocha")addPart(group,new THREE.IcosahedronGeometry(s,1),mat,"Rocha",[0,s*.65,0],[1,.75,.9]);
  else if(type==="Baú")makeChest(group,mat,s);
  else makeCrate(group,mat,s);
  return group;
 }
-function makeSword(g,mat,s=1){
- const steel=material("#b9c6d8",.28,.72),gold=material("#c79a4d",.35,.7),leather=material("#573b30");
- addPart(g,new THREE.BoxGeometry(.12*s,1.55*s,.09*s),steel,"Lâmina",[0,1.15*s,0]);
- addPart(g,new THREE.BoxGeometry(.48*s,.12*s,.16*s),gold,"Guarda",[0,.38*s,0]);
- addPart(g,new THREE.CylinderGeometry(.075*s,.075*s,.55*s,10),leather,"Punho",[0,.05*s,0]);
- addPart(g,new THREE.SphereGeometry(.12*s,12,8),gold,"Pomo",[0,-.25*s,0]);
+function makeRelic(g,mat,s=1){
+ const crystal=material("#8c83c7",.22,.25),gold=material("#c79a4d",.35,.65);
+ addPart(g,new THREE.OctahedronGeometry(.42*s,1),crystal,"Cristal central",[0,1.05*s,0]);
+ addPart(g,new THREE.TorusGeometry(.62*s,.055*s,10,36),gold,"Aro ornamental",[0,1.05*s,0]);
+ addPart(g,new THREE.CylinderGeometry(.12*s,.18*s,.55*s,10),gold,"Base decorativa",[0,.35*s,0]);
 }
 function makeTree(g,mat,s=1){
  const trunk=material("#765039"),leaves=material("#4f8d68");
@@ -88,7 +87,7 @@ function makeCharacter(style="stylized",cape=false){
  addPart(legR,new THREE.CapsuleGeometry(.17,.66,4,8),cloth,"Perna direita",[0,-.42,0]);
  addPart(legR,new THREE.BoxGeometry(.34,.18,.52),armor,"Bota direita",[0,-.82,.1]);
  if(cape){const capeMesh=addPart(torso,new THREE.ConeGeometry(.62,1.35,4,1,true),cloth,"Capa",[0,.05,-.48],[1,1,.45]);capeMesh.rotation.x=Math.PI/2;}
- const sword=new THREE.Group();sword.position.set(.55,-.5,.02);armR.add(sword);makeSword(sword,steelMaterial(),.65);
+
  root.userData.bones=bone;root.userData.kind="character";
  return root;
 }
@@ -185,7 +184,7 @@ function assistantCommand(text){
  if(/andar|correr|pular|parad/.test(t)&&rig){const a=/correr/.test(t)?"run":/pular/.test(t)?"jump":/andar/.test(t)?"walk":"idle";currentAnimation=a;return "Movimento alterado para: "+({run:"correr",jump:"pular",walk:"andar",idle:"parado"}[a])+".";}
  return parsePrompt(text);
 }
-function parsePrompt(text){const t=text.toLowerCase();if(/guerreiro|personagem|cavaleiro|boneco|herói/.test(t)){const o=makeCharacter("stylized",/capa/.test(t));addToScene(o);return "Personagem base criado. Ajuste as cores e os acessórios no painel Personagens.";}let type="Cubo";if(/espada|arma/.test(t))type="Espada";else if(/árvore|arvore|floresta/.test(t))type="Árvore";else if(/baú|bau|caixa/.test(t))type="Baú";else if(/rocha|pedra/.test(t))type="Rocha";else if(/esfera|bola/.test(t))type="Esfera";else if(/cone/.test(t))type="Cone";addToScene(addPrimitive(type));return type+" procedural adicionado à cena. Você pode ajustar cor e tamanho na ferramenta Objetos.";}
+function parsePrompt(text){const t=text.toLowerCase();if(/guerreiro|personagem|cavaleiro|boneco|herói/.test(t)){const o=makeCharacter("stylized",/capa/.test(t));addToScene(o);return "Personagem base criado. Ajuste as cores e os acessórios no painel Personagens.";}let type="Cubo";if(/relíquia|reliquia|artefato/.test(t))type="Relíquia";else if(/árvore|arvore|floresta/.test(t))type="Árvore";else if(/baú|bau|caixa/.test(t))type="Baú";else if(/rocha|pedra/.test(t))type="Rocha";else if(/esfera|bola/.test(t))type="Esfera";else if(/cone/.test(t))type="Cone";addToScene(addPrimitive(type));return type+" procedural adicionado à cena. Você pode ajustar cor e tamanho na ferramenta Objetos.";}
 $("generateBtn").onclick=()=>{const text=$("promptInput").value.trim();if(!text){alert("Escreva uma descrição primeiro.");return;}const msg=parsePrompt(text);$("objectName").textContent=msg;};
 $("clearScene").onclick=clearScene;
 $("gridToggle").onclick=()=>{grid.visible=!grid.visible;$("gridToggle").classList.toggle("active",grid.visible);};
