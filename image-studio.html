@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131c">
+<title>Aurora Image Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#10131c;--panel:#191f2d;--line:#30394c;--text:#eef2fa;--muted:#9ba7bb;--accent:#b29aff;--mint:#80d8c5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#292341 0,transparent 38%),var(--bg);color:var(--text);font:15px system-ui,sans-serif}
+header{height:68px;padding:0 clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#111722cc;position:sticky;top:0;backdrop-filter:blur(12px)}
+.brand{font-weight:800;letter-spacing:1px}.brand b{color:var(--accent)}a{color:var(--mint);text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:34px 18px 60px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--mint);font-weight:800}.intro h1{font-size:clamp(28px,5vw,46px);margin:9px 0}.intro p{color:var(--muted);max-width:700px;line-height:1.65}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:25px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}.panel h2{font-size:17px;margin:0 0 16px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}label{font-size:12px;color:#c4ccda}input,select,textarea{width:100%;background:#101620;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit;font-size:13px;outline:none}textarea{resize:vertical;min-height:82px}input:focus,select:focus,textarea:focus{border-color:var(--accent)}.hint{font-size:10px;color:var(--muted);line-height:1.5}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}button{border:1px solid var(--line);border-radius:9px;padding:11px 14px;background:#252d3e;color:var(--text);font-weight:700;cursor:pointer}.primary{background:var(--accent);color:#171323;border-color:transparent}.output{min-height:290px;white-space:pre-wrap;line-height:1.65;font-size:13px;color:#e0e6f0;background:#101620;border:1px solid var(--line);border-radius:10px;padding:14px}.notice{margin-top:15px;padding:12px;border-radius:10px;background:#202a36;color:var(--muted);font-size:11px;line-height:1.6}.status{font-size:11px;color:var(--mint);min-height:18px;margin-top:9px}.preset{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.preset button{font-size:11px;padding:8px 10px}@media(max-width:800px){.layout{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.wrap{padding-top:25px}header{height:58px}}
+</style>
+</head>
+<body>
+<header><div class="brand">AURORA <b>IMAGE STUDIO</b></div><a href="./index.html">← Voltar ao Aurora Studio 3D</a></header>
+<main class="wrap">
+<section class="intro"><div class="eyebrow">ESTÚDIO DE CONCEITOS VISUAIS</div><h1>Transforme sua ideia em um prompt completo.</h1><p>Monte descrições detalhadas de personagens e cenários, organize referências e copie o texto para um gerador de imagens compatível. Esta ferramenta funciona localmente e não exige conta ou chave de API.</p></section>
+<div class="layout">
+<section class="panel"><h2>1. Monte sua cena</h2>
+<div class="preset"><button type="button" data-preset="fantasy">Fantasia</button><button type="button" data-preset="scifi">Ficção científica</button><button type="button" data-preset="portrait">Retrato profissional</button></div>
+<div class="fields">
+<div class="field"><label for="subject">Personagem ou assunto</label><input id="subject" placeholder="Ex.: exploradora, alquimista, guardiã"></div>
+<div class="field"><label for="age">Faixa etária do personagem</label><select id="age"><option>Adulto</option><option>Jovem adulto</option><option>Personagem não humano</option></select></div>
+<div class="field"><label for="hair">Cabelo e características visuais</label><input id="hair" placeholder="Ex.: cabelo castanho preso, olhos verdes"></div>
+<div class="field"><label for="clothes">Roupas e acessórios</label><input id="clothes" placeholder="Ex.: casaco de couro, botas, bolsa"></div>
+<div class="field full"><label for="environment">Cenário</label><textarea id="environment" placeholder="Descreva o lugar, objetos ao redor e atmosfera..."></textarea></div>
+<div class="field"><label for="pose">Pose e enquadramento</label><input id="pose" placeholder="Ex.: em pé, corpo inteiro, vista frontal"></div>
+<div class="field"><label for="lighting">Iluminação e cores</label><input id="lighting" placeholder="Ex.: luz cinematográfica azul e dourada"></div>
+<div class="field"><label for="style">Estilo visual</label><select id="style"><option>3D realista cinematográfico</option><option>Ilustração digital detalhada</option><option>Low-poly estilizado</option><option>Anime estilizado</option><option>Fantasia sombria</option><option>Arte conceitual</option><option>Fotografia editorial</option></select></div>
+<div class="field"><label for="camera">Câmera e composição</label><select id="camera"><option>Composição equilibrada, foco nítido</option><option>Plano aberto, ambiente visível</option><option>Plano médio, personagem em destaque</option><option>Close-up, foco no rosto</option><option>Vista de baixo, perspectiva dramática</option></select></div>
+<div class="field full"><label for="details">Detalhes extras</label><textarea id="details" placeholder="Materiais, símbolos, clima, época, pequenos detalhes..."></textarea></div>
+</div>
+<div class="actions"><button class="primary" id="build">Montar prompt</button><button id="clear">Limpar campos</button></div>
+<div class="notice">O montador acrescenta instruções para manter o personagem totalmente vestido, com pose não sexualizada e apresentação apropriada. Isso não remove as regras do serviço de geração usado depois.</div>
+</section>
+<section class="panel"><h2>2. Prompt pronto para copiar</h2><div class="output" id="output">Seu prompt aparecerá aqui depois de selecionar as características e tocar em “Montar prompt”.</div><div class="actions"><button class="primary" id="copy">Copiar prompt</button><button id="save">Baixar .txt</button></div><div class="status" id="status" role="status"></div><div class="notice"><b>Sobre a geração de imagens:</b> esta versão monta e organiza prompts; ela não renderiza imagens diretamente. Para gerar a imagem, cole o prompt em um gerador de imagens compatível. Não há API paga conectada neste projeto.</div></section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const ids=["subject","age","hair","clothes","environment","pose","lighting","style","camera","details"];
+function build(){const v=Object.fromEntries(ids.map(id=>[id,$(id).value.trim()]));const parts=[];
+if(v.subject)parts.push("Assunto principal: "+v.subject+".");
+if(v.age)parts.push("Representação: "+v.age.toLowerCase()+".");
+if(v.hair)parts.push("Características visuais: "+v.hair+".");
+if(v.clothes)parts.push("Vestuário e acessórios: "+v.clothes+".");
+if(v.environment)parts.push("Cenário: "+v.environment+".");
+if(v.pose)parts.push("Pose e enquadramento: "+v.pose+".");
+if(v.lighting)parts.push("Iluminação e paleta: "+v.lighting+".");
+if(v.style)parts.push("Direção artística: "+v.style+".");
+if(v.camera)parts.push("Composição: "+v.camera+".");
+if(v.details)parts.push("Detalhes adicionais: "+v.details+".");
+parts.push("Imagem visualmente coerente, anatomia e proporções consistentes, mãos bem formadas, materiais detalhados, iluminação equilibrada, alta qualidade. Personagem totalmente vestido, pose neutra e não sexualizada; sem nudez ou conteúdo explícito.");
+$("output").textContent=parts.join("\n\n");$("status").textContent="Prompt montado. Revise o texto antes de copiar.";
+}
+$("build").onclick=build;
+$("clear").onclick=()=>{ids.forEach(id=>$(id).selectedIndex!==undefined&&$(id).tagName==="SELECT"?$(id).selectedIndex=0:$(id).value="");$("output").textContent="Seu prompt aparecerá aqui depois de selecionar as características e tocar em “Montar prompt”."; $("status").textContent="Campos limpos.";};
+$("copy").onclick=async()=>{const text=$("output").textContent;if(text.startsWith("Seu prompt")){$("status").textContent="Monte um prompt primeiro.";return;}try{await navigator.clipboard.writeText(text);$("status").textContent="Prompt copiado."; }catch(e){$("status").textContent="Não foi possível copiar automaticamente neste navegador."; }};
+$("save").onclick=()=>{const text=$("output").textContent;if(text.startsWith("Seu prompt")){$("status").textContent="Monte um prompt primeiro.";return;}const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));a.download="aurora-prompt.txt";a.click();URL.revokeObjectURL(a.href);$("status").textContent="Arquivo de texto preparado.";};
+const presets={fantasy:{subject:"aventureira de fantasia",hair:"cabelo detalhado, traços expressivos",clothes:"traje de viagem em camadas, botas e acessórios de couro",environment:"ruínas antigas cobertas por vegetação, pedras e névoa suave",pose:"em pé, corpo inteiro, postura confiante",lighting:"luz cinematográfica dourada com sombras azuladas",style:"Fantasia sombria"},scifi:{subject:"exploradora espacial",hair:"cabelo curto e prático",clothes:"macacão futurista funcional, botas e equipamento técnico",environment:"interior de estação espacial com painéis luminosos",pose:"em pé, corpo inteiro, vista de três quartos",lighting:"luz fria azul com detalhes âmbar",style:"3D realista cinematográfico"},portrait:{subject:"profissional de tecnologia",hair:"cabelo bem arrumado, expressão natural",clothes:"roupa social contemporânea e discreta",environment:"escritório moderno com telas e luz natural",pose:"retrato do busto, postura profissional",lighting:"luz suave de estúdio",style:"Fotografia editorial"}};
+document.querySelectorAll("[data-preset]").forEach(b=>b.onclick=()=>{const p=presets[b.dataset.preset];Object.entries(p).forEach(([k,val])=>$(k).value=val);$("status").textContent="Modelo de partida carregado; personalize os campos.";});
+</script>
+</body></html>
