@@ -40,3 +40,7 @@ Abra o site, escolha uma categoria na barra lateral, configure os parâmetros e 
 - O editor precisa permanecer aberto para receber pedidos em tempo real; se for aberto depois, recebe o último pedido pendente.
 - **Privacidade:** o repositório é público. As descrições enviadas à caixa de entrada ficam visíveis publicamente no GitHub. Não envie dados pessoais ou informações privadas.
 - Esta ponte não transforma o gerador em IA: pedidos fora das formas e regras que o motor conhece ainda podem produzir um objeto aproximado.
+
+
+## Aurora Image Studio
+A página `image-studio.html` oferece um montador local de prompts para conceitos visuais de personagens e cenários. Permite preencher características, usar modelos de partida, montar, copiar e baixar prompts em TXT. **Não gera imagens diretamente e não conecta uma API de geração**; o prompt deve ser usado em um gerador compatível. A página é publicada junto com o restante do site pelo GitHub Pages.
